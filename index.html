@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Mayor de edad?</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .app {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 24px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #resultado {
+            margin-top: 25px;
+            font-size: 22px;
+            font-weight: bold;
+            min-height: 30px;
+        }
+
+        /* Mensaje en ROJO si eres mayor de edad */
+        .mayor {
+            color: red;
+        }
+
+        /* Mensaje en AMARILLO si eres menor de edad */
+        .menor {
+            color: #FFC107; /* Amarillo que sí se ve */
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <h1>¿Eres mayor de edad?</h1>
+        <input type="number" id="edad" placeholder="Escribe tu edad" min="0" max="120">
+        <button onclick="verificarEdad()">Comprobar</button>
+        <p id="resultado"></p>
+    </div>
+
+    <script>
+        function verificarEdad() {
+            const edad = document.getElementById('edad').value;
+            const resultado = document.getElementById('resultado');
+            
+            // Validar que sí escribió algo
+            if (edad === "") {
+                resultado.textContent = "Pon tu edad primero";
+                resultado.className = "";
+                return;
+            }
+
+            const edadNumero = parseInt(edad);
+
+            // Lógica: 18 o más = mayor de edad
+            if (edadNumero >= 18) {
+                resultado.textContent = "ERES MAYOR DE EDAD";
+                resultado.className = "mayor"; // ROJO
+            } else {
+                resultado.textContent = "ERES MENOR DE EDAD";
+                resultado.className = "menor"; // AMARILLO
+            }
+        }
+
+        // Para que funcione con Enter también
+        document.getElementById('edad').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') verificarEdad();
+        });
+    </script>
+</body>
+</html>
